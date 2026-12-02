@@ -91,6 +91,11 @@ Nguồn dựng bản chính (file gốc đã giải mã, script build.py / build
 `npx wrangler dev` (ở gốc) và `cd demo && npx wrangler dev --inspector-port 9339` (chạy bằng `timeout`, không dùng `pkill -f wrangler`), gọi curl với header `Host` khác nhau:
 bản chính `/` → 302 /login; host có "trial" `/`, `/login` → 200 bản dùng thử; host chính `/trial/` → 200 bản dùng thử.
 
+## Giáo trình song ngữ bản in (2/12/2026, giống sách in app Chế biến / Logistics)
+- `python3 src/book/build_book.py` → `out/book/GiaoTrinh_VSTN_SongNgu.pdf` (116 trang) · `--memo` → `GiaoTrinh_VSTN_SongNgu_GhiChep.pdf` (117 trang: nội dung 2/3 trái, 1/3 phải kẻ dòng ghi chép).
+- Lấy từ bài học trong app (p1+p2, `src-chN`): tranh giáo trình (giữ màu, nén JPEG ≤1400px vào out/book/img), lời thoại/nguyên văn mỗi câu 1 hàng (người nói | Nhật có furigana | Việt), từ vựng cuối mỗi phần (từ + nghĩa). KHÔNG đưa phần giải thích của lớp (Điểm cốt lõi, Liên hệ đề thi, bảng so sánh, Mẹo…), bỏ phần ôn tập/trắc nghiệm/từ vựng tổng hợp. Tiếng Việt đổi thuật ngữ tiếng Anh theo `VI_FIX`.
+- Đen trắng kiểu Word, mục lục có số trang, bìa đen trắng tối giản "Gino 1 / Vệ sinh toà nhà" + "Song ngữ Nhật – Việt" + logo xám, dấu chìm "Anh Trọng Dạy Gino" mờ 4 chỗ so le mỗi trang. Font lấy ở `BOOK_ASSETS` (mặc định `../gino-butsuryu-app/book/assets`).
+
 ## JLPT N3 (12/11/2026)
 - Tab "JLPT N3" thêm bằng `public/app/n3-tab.js` (auth.js chèn `N3_TAG`, chỉ bản chính): nút trong `#nav` + trang `#p-n3` nhúng `/n3/` (cần đăng nhập). Trang n3: Luyện đề (26 đề N3 có đáp án + giải thích) + Từ vựng Mimikara N3.
 - Thư mục `public/n3/` chép nguyên từ repo anhtrong-jft-app (bản gốc + công cụ dựng ở `src/n3/` bên đó). Dùng chung cho 4 app: JFT, Khách sạn, Vệ sinh toà nhà, Chế biến thực phẩm.

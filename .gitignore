@@ -3,3 +3,4 @@
 node_modules/
 src/ga/out/
 __pycache__/
+out/
