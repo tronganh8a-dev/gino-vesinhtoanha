@@ -6,7 +6,7 @@
 ## 1. Tổng quan
 - Repo `tronganh8a-dev/gino-vesinhtoanha`, nhánh `main`. Cloudflare Workers Builds tự build khi có commit.
 - Bản chính: worker `gino-vesinhtoanha` → https://gino-vesinhtoanha.tronganh8a.workers.dev (có đăng nhập).
-- Bản dùng thử: worker `gino-vesinhtoanha-trial` → https://gino-vesinhtoanha-trial.tronganh8a.workers.dev, hoặc `[link bản chính]/trial/`.
+- Bản dùng thử: **link chuẩn gửi học viên: https://gino-vesinhtoanha.tronganh8a.workers.dev/trial/** (anh dặn 08/12/2026: KHÔNG gửi link `gino-vesinhtoanha-trial.tronganh8a.workers.dev` nữa — worker đó không còn, mở ra "There is nothing here yet").
 - Nội dung: video 9 buổi, tài liệu song ngữ 3 chương, flashcard, 16 đề CBT (Đề 15–16: 学科 20 + 実技 30), hướng dẫn thi.
 
 ## 2. Cấu trúc
