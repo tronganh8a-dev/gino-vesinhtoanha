@@ -130,6 +130,8 @@ function trialRoute(req, env, url) {
 
 export async function handle(req, env, ctx) {
   const url = new URL(req.url);
+  // Tên miền info.anhtrongtokuteigino.com (nếu gắn vào worker này) → luôn trả trang giới thiệu (bio)
+  if (url.hostname.startsWith('info.') && req.method === 'GET' && !url.pathname.startsWith('/pub/')) return env.ASSETS.fetch(new Request(url.origin + '/pub/anhtrong/'));
   const trial = trialRoute(req, env, url);
   if (trial) return trial;
   const next = () => env.ASSETS.fetch(req);

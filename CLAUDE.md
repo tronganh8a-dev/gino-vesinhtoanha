@@ -103,7 +103,7 @@ bản chính `/` → 302 /login; host có "trial" `/`, `/login` → 200 bản d�
 
 ## 6. Trang giới thiệu (bio) của anh (12/11/2026)
 - File: `public/pub/anhtrong/index.html` (1 file, ảnh + logo nhúng sẵn). Công khai, không đăng nhập. 11/12/2026 dựng lại theo giao diện Orizon (khối trời mây `sky.webp`, ảnh thầy mới `teacher.webp`, 4 thẻ thành tích, 6 khoá học thử: VSTN · Khách sạn · Chế biến · Xây dựng · Logistics (khovan.) · JFT — link tên miền mới): `python3 src/build_bio.py` (logo + bìa sách ở `src/bio/`, nhúng teacher/sky).
-- Tên miền riêng dự kiến: **https://info.anhtrongtokuteigino.com** (khai báo `routes` custom_domain trong `bio/wrangler.jsonc` cho worker `anhtrong`).
+- Tên miền riêng dự kiến: **https://info.anhtrongtokuteigino.com** (khai báo `routes` custom_domain trong `bio/wrangler.jsonc` cho worker `anhtrong` — 11/12 build của worker này không chạy nên tên miền CHƯA được tạo; anh gắn tay trên Cloudflare vào worker `anhtrong` hoặc `gino-vesinhtoanha` đều được: auth.js trả trang bio cho mọi đường dẫn khi tên miền bắt đầu bằng `info.`).
 - Link: https://tinyurl.com/khoahocmienphi-anhtrong (trỏ đúng `/me`; tên `khoahocmienphi` đã có người dùng), https://tinyurl.com/anhtrongdaygino (trỏ vào `/me&alias=anhtrongdaygino` — auth.js nhận mọi đường dẫn bắt đầu `/me`, `/me/`, `/me&`), `<bản chính>/me` (auth.js trả thẳng file; nay là https://vesinh.anhtrongtokuteigino.com/me) hoặc `/pub/anhtrong/`.
 - Link ngắn: worker riêng `anhtrong` (`bio/wrangler.jsonc`, chỉ file tĩnh) → https://anhtrong.tronganh8a.workers.dev — anh tạo worker trên Cloudflare, nối repo này, Root directory = `bio`.
 
