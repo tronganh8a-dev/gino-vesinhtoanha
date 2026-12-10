@@ -244,3 +244,8 @@ html.th-or .or-thumb{display:block;max-width:none}
   html.th-or .jx-app .jx-side .tab>svg{flex:none}
 }
 @media (max-width:900px){html.th-or .jx-app .jx-mtop{background:var(--or-frame);border:0}}
+/* bản dùng thử VSTN: thanh hồng cố định nằm giữa 2 chữ góc, thanh dọc luôn giữa màn hình */
+@media (min-width:901px){
+  html.th-or .jx-app .jx-side{top:50%!important;bottom:auto!important;height:auto!important}
+  html.th-or .trialbar{left:300px!important;right:300px!important;top:10px!important;margin:0!important;width:auto!important;overflow:hidden}
+}
