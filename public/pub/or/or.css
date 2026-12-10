@@ -249,3 +249,17 @@ html.th-or .or-thumb{display:block;max-width:none}
   html.th-or .jx-app .jx-side{top:50%!important;bottom:auto!important;height:auto!important}
   html.th-or .trialbar{left:300px!important;right:300px!important;top:10px!important;margin:0!important;width:auto!important;overflow:hidden}
 }
+/* 11/12/2026: ảnh giáo trình trong hero + thẻ buổi học gọn chữ */
+.or-book{display:none}
+html.th-or .or-book{display:block;position:absolute;border:0;padding:0;background:none;cursor:pointer;z-index:2}
+html.th-or .or-book img{display:block;width:100%;height:auto;max-width:none;border-radius:6px;border:5px solid #fff;box-shadow:0 22px 40px -14px rgba(8,40,80,.55);transform:rotate(-7deg);transition:transform .3s}
+html.th-or .or-book:hover img{transform:rotate(-3deg) translateY(-6px)}
+html.th-or .or-card .or-ch b{font-size:17px}
+html.th-or .or-card .or-loc{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;margin:4px 0 2px}
+html.th-or .or-card .or-acts{margin-top:12px}
+@media (min-width:901px){
+  html.th-or .or-book{left:250px;top:282px;width:108px}
+  html.th-or .or-card{width:300px}
+}
+@media (min-width:901px) and (max-width:1250px){html.th-or .or-book{display:none}}
+@media (max-width:900px){html.th-or .or-book{display:none}}

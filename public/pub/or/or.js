@@ -31,12 +31,10 @@
     var s = latest(), nV = 0; try { nV = V.length; } catch (e) {}
     var card = s
       ? '<img class="or-thumb" src="/pub/skin/hero.webp" alt="" draggable="false">'
-        + '<div class="or-ch"><b>Buổi ' + s.n + ' · ' + esc(txt(s.t)) + '</b><button type="button" class="or-go w" data-or="vid" aria-label="Xem video">↗</button></div>'
-        + '<div class="or-loc">' + IC.pin + esc(s.jp || '') + '</div>'
-        + '<p>Buổi học mới nhất: xem lại video, mở giáo trình bên cạnh để theo dõi, làm đề trong app.</p>'
-        + '<div class="or-spec"><span>▶ Video</span><span>📖 Giáo trình bên cạnh</span><span>' + nV + ' từ vựng</span></div>'
+        + '<div class="or-ch"><b>Buổi ' + s.n + ' · Video mới nhất</b><button type="button" class="or-go w" data-or="vid" aria-label="Xem video">↗</button></div>'
+        + '<div class="or-loc">' + esc(txt(s.t)) + '</div>'
         + '<div class="or-acts"><div><button type="button" data-or="vid" aria-label="Video">▶</button><span>Video</span></div><div><button type="button" data-or="docs" aria-label="Tài liệu">▤</button><span>Tài liệu</span></div><div><button type="button" data-or="exam" aria-label="Đề thi">≡</button><span>Đề thi</span></div></div>'
-      : '<div class="or-ch"><b>Bài học song ngữ</b><button type="button" class="or-go w" data-or="docs">↗</button></div><p>Nguyên văn giáo trình có furigana, dịch và giải thích tiếng Việt.</p>';
+      : '<div class="or-ch"><b>Bài học song ngữ</b><button type="button" class="or-go w" data-or="docs">↗</button></div>';
     var h = D.createElement('div'); h.className = 'or-hero'; h.id = 'orHero'; h.setAttribute('aria-label', 'Giới thiệu');
     h.innerHTML = '<div class="or-bar">'
       + '<button type="button" class="or-pill" data-or="docs"><i>↖</i>Học</button>'
@@ -46,7 +44,7 @@
       + '<button type="button" data-or="video"><small>' + IC.play + ' 授業動画</small><b>Video <em>⌄</em></b></button>'
       + '</div><button type="button" class="or-pill" data-or="exam">Thi thử<i>↗</i></button></div>'
       + '<h2 class="or-big">Gino Vệ Sinh<br>Toà Nhà</h2>'
-      + '<p class="or-lead">Bài học song ngữ bám giáo trình JBMA, đề thi như máy CBT, video và slide từng buổi.</p>'
+      + '<button type="button" class="or-book" data-or="docs" aria-label="Giáo trình"><img src="/pub/img1.jpg" alt="Giáo trình" draggable="false"></button>'
       + '<img class="or-teacher" src="/pub/or/teacher.webp" alt="Thầy Trọng Anh" draggable="false">'
       + '<ul class="or-cred"><li><b>JLPT N1</b></li><li><b>Tốt nghiệp Xuất sắc</b><small>Đại học Hà Nội</small></li><li><b>Học bổng Chính phủ</b><small>MEXT · ĐH Sư phạm Osaka</small></li><li><b>5 năm</b><small>giảng dạy tiếng Nhật</small></li></ul>'
       + '<div class="or-find or-fc" id="orFc"><div class="fc-h"><b>Flashcard mỗi ngày</b><span id="fcN"></span></div>'
