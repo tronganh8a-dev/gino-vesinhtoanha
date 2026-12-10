@@ -276,3 +276,8 @@ html.th-or .or-card .or-acts{margin-top:12px}
 /* 11/12/2026 (3): nền loang kiểu trời mây xanh (ảnh sky.webp tự vẽ) */
 html.th-or .or-hero{background:#8fbbea url(/pub/or/sky.webp) center bottom/cover no-repeat!important}
 html.th-or .or-hero::before{background:radial-gradient(35% 45% at 55% 40%,rgba(255,255,255,.28),rgba(255,255,255,0) 70%)!important}
+/* 11/12/2026 (3): sách không che chữ tiêu đề — or.js thêm .side (sang mép phải thẻ Flashcard) hoặc .off (ẩn) */
+@media (min-width:901px){
+  html.th-or .or-find .or-book.side{top:-34px;right:-64px;width:86px;z-index:4}
+  html.th-or .or-find .or-book.off{display:none}
+}

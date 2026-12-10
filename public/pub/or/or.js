@@ -94,5 +94,22 @@
       tick();
     }, FC.back ? 4500 : 5000);
   }
-  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', build); else build();
+  // sách giáo trình không được che chữ tiêu đề: chỗ hẹp thì dời sang mép phải thẻ Flashcard, vẫn chạm thì ẩn
+  function fitBook() {
+    var bk = D.querySelector('.or-find .or-book'), big = D.querySelector('.or-big');
+    if (!bk || !big || !bk.offsetParent) return;
+    bk.classList.remove('side', 'off');
+    var rg = D.createRange(); rg.selectNodeContents(big);
+    var tb = 0; [].forEach.call(rg.getClientRects(), function (r) { if (r.width > 2) tb = Math.max(tb, r.bottom); });
+    var hit = function () { var r = bk.getBoundingClientRect(); return r.top < tb + 8; };
+    if (hit()) { bk.classList.add('side'); if (hit()) bk.classList.add('off'); }
+  }
+  function boot() {
+    build(); fitBook();
+    window.addEventListener('resize', fitBook);
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(fitBook);
+    setTimeout(fitBook, 800); setTimeout(fitBook, 2500);
+    D.addEventListener('click', function () { setTimeout(fitBook, 60); });
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();
 })();
