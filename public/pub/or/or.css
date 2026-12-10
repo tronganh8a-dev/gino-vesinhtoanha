@@ -1,0 +1,246 @@
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&display=swap");
+/* ===== Giao diện "Orizon" (11/12/2026, theo ảnh mẫu anh gửi) — chỉ bật khi <html class="th-or"> (?giaodien=moi · tắt: ?giaodien=cu) ===== */
+.or-hero{display:none}
+html.th-or #p-home .jx-hero{display:none!important}
+html.th-or{
+  --or-ink:#14263a;--or-mut:#5f7184;--or-navy:#0d3b66;--or-frame:#f1f4f8;--or-or:#ea8a5e;--or-line:#e1e8f0;
+}
+html.th-or .jx-app{
+  --jx-bg:#f1f4f8;--jx-paper:#fff;--jx-ink:#14263a;--jx-muted:#5f7184;--jx-line:#e1e8f0;
+  --jx-blue:#0d3b66;--jx-blue-d:#0a2d50;--jx-blue-soft:#e6eef8;--jx-pink:#ea8a5e;--jx-pink-soft:#fdeee6;
+  --ef-lav:#0d3b66;--ef-lav-d:#0a2d50;--ef-sky:#cfd6ee;--ef-sage:#ea8a5e;--ef-sage-l:#f1a77f;
+  --jx-vi:"Lexend","Quicksand","Segoe UI",system-ui,sans-serif;--jx-r:26px;
+  font-family:var(--jx-vi);
+}
+html.th-or,html.th-or body{background:#dcd8d3!important}
+html.th-or .jx-app .jx-main{font-family:var(--jx-vi)}
+html.th-or .jx-app .section-label b{font-family:var(--jx-vi);font-weight:500!important}
+
+/* ---------- máy tính: khung lớn bo tròn trên nền núi xám ---------- */
+@media (min-width:901px){
+  html.th-or .jx-app{background:transparent!important;padding:64px 56px 56px!important;display:block!important;position:relative}
+  html.th-or .jx-app::before,html.th-or .jx-app::after{position:absolute;top:22px;font:400 15px/1 "Lexend",sans-serif;letter-spacing:.04em;color:#4a4540}
+  html.th-or .jx-app::before{content:"ANH TRỌNG DẠY GINO";left:64px}
+  html.th-or .jx-app::after{content:"VỆ SINH TOÀ NHÀ";right:64px}
+  html.th-or .jx-app .jx-main{background:var(--or-frame);border-radius:46px;padding:12px 30px 60px 112px;min-height:calc(100vh - 120px);box-shadow:0 40px 80px -40px rgba(40,30,20,.55);max-width:none}
+  /* thanh icon dọc nổi bên trái */
+  html.th-or .jx-app .jx-side{position:fixed;left:78px;top:50%;transform:translateY(-50%);width:62px;height:auto;max-height:calc(100vh - 150px);padding:10px 8px;border:0;border-radius:40px;background:rgba(255,255,255,.94);box-shadow:0 18px 40px -18px rgba(13,59,102,.35);display:flex;flex-direction:column;align-items:center;gap:4px;overflow:visible;z-index:30}
+  html.th-or .jx-app .jx-brand,html.th-or .jx-app .jx-grow{display:none}
+  html.th-or .jx-app .jx-grp{font-size:0;width:26px;height:1px;background:var(--or-line);margin:4px 0;padding:0}
+  html.th-or .jx-app .jx-side .tab{width:40px;height:40px;padding:0;border-radius:50%;justify-content:center;position:relative;color:#34465a;background:#eef3f9;flex:none}
+  html.th-or .jx-app .jx-side .tab>svg{width:19px;height:19px;margin:0}
+  html.th-or .jx-app .jx-side .tab .jp,html.th-or .jx-app .jx-side .tab .jx-n{display:none}
+  html.th-or .jx-app .jx-side .tab .jx-nt{position:absolute;left:56px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--or-navy);color:#fff;font-size:13px;padding:6px 12px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .15s}
+  html.th-or .jx-app .jx-side .tab:hover .jx-nt{opacity:1}
+  html.th-or .jx-app .jx-side .tab:hover{background:#dde8f4}
+  html.th-or .jx-app .jx-side .tab.on{background:var(--or-navy);color:#fff}
+  html.th-or .jx-app .jx-sns{flex-direction:column;gap:4px;margin:4px 0 0;padding:0}
+  html.th-or .jx-app .jx-sns a{flex:none;width:40px;height:40px;border-radius:50%!important;display:grid;place-items:center}
+  html.th-or .jx-app .jx-out{font-size:0;width:40px;height:40px;flex:none;border-radius:50%;padding:0;border:0;background:#eef3f9;position:relative}
+  html.th-or .jx-app .jx-out::before{content:"⏻";font-size:17px;color:#34465a}
+  html.th-or .jx-mtop{display:none}
+
+  /* ---------- hero ---------- */
+  html.th-or .or-hero{display:block;position:relative;height:clamp(560px,calc(100vh - 150px),720px);margin:0 -18px 34px -100px;border-radius:38px;overflow:hidden;background:#2c4566 none;isolation:isolate}
+  html.th-or .or-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,36,70,.42),rgba(12,36,70,.12) 45%,rgba(12,36,70,.05) 70%,rgba(12,36,70,.25));z-index:-1}
+  .or-bar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:16px 18px 0 104px}
+  .or-pill{height:54px;min-width:150px;padding:0 30px;border:0;border-radius:28px;background:rgba(255,255,255,.93);font:500 16px "Lexend",sans-serif;color:var(--or-ink);display:flex;align-items:center;justify-content:center;gap:16px;cursor:pointer;box-shadow:0 8px 24px -14px rgba(13,59,102,.4);transition:transform .15s}
+  .or-pill:hover{transform:translateY(-2px)}
+  .or-pill i{font-style:normal;color:var(--or-or);font-size:18px}
+  .or-fields{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;gap:6px;background:var(--or-frame);padding:12px 30px 16px;border-radius:0 0 30px 30px}
+  .or-fields::before,.or-fields::after{content:"";position:absolute;top:0;width:30px;height:30px;background:radial-gradient(circle at 0 100%,transparent 29px,var(--or-frame) 30px)}
+  .or-fields::before{left:-30px;background:radial-gradient(circle at 0 100%,transparent 29px,var(--or-frame) 30px)}
+  .or-fields::after{right:-30px;background:radial-gradient(circle at 100% 100%,transparent 29px,var(--or-frame) 30px)}
+  .or-fields button{border:0;background:none;text-align:left;padding:4px 22px;cursor:pointer;font-family:"Lexend",sans-serif;border-left:1px solid var(--or-line)}
+  .or-fields button:first-child{border-left:0}
+  .or-fields button{border-radius:18px;border-left:0!important;transition:background .15s}.or-fields button:hover{background:#fff}.or-fields button:hover b{color:var(--or-navy)}
+  .or-fields small{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--or-mut)}
+  .or-fields small svg{width:13px;height:13px}
+  .or-fields b{display:flex;align-items:center;gap:18px;font-size:15px;font-weight:500;color:var(--or-ink);margin-top:3px;white-space:nowrap}
+  .or-fields em{font-style:normal;font-size:13px;color:var(--or-mut)}
+  .or-big{position:absolute;left:0;right:0;top:118px;margin:0;text-align:center;font:400 clamp(64px,7.4vw,108px)/.98 "Lexend",sans-serif;letter-spacing:-.02em;color:rgba(255,255,255,.78);text-shadow:0 2px 30px rgba(12,36,70,.25)}
+  .or-lead{position:absolute;left:150px;top:calc(118px + clamp(64px,7.4vw,108px)*2 + 26px);width:300px;margin:0;font:300 15px/1.55 "Lexend",sans-serif;color:rgba(255,255,255,.95);text-shadow:0 1px 12px rgba(15,40,80,.25)}
+  .or-find{position:absolute;left:104px;bottom:0;width:410px;background:var(--or-frame);border-radius:36px 36px 0 0;padding:26px 30px 24px}
+  .or-find::before,.or-find::after{content:"";position:absolute;bottom:0;width:36px;height:36px}
+  .or-find::before{left:-36px;background:radial-gradient(circle at 0 0,transparent 35px,var(--or-frame) 36px)}
+  .or-find::after{right:-36px;background:radial-gradient(circle at 100% 0,transparent 35px,var(--or-frame) 36px)}
+  .or-find>b{display:block;font:500 21px "Lexend",sans-serif;color:var(--or-ink)}
+  .or-find p{font:300 13.5px/1.55 "Lexend",sans-serif;color:var(--or-mut);margin:8px 0 14px}
+  .or-fn{display:flex;align-items:center;gap:10px}
+  .or-fn strong{font:500 44px/1 "Lexend",sans-serif;color:var(--or-ink);letter-spacing:-.02em}
+  .or-fn>span:not(.or-av){font-size:12px;color:var(--or-mut);align-self:flex-end;margin:0 auto 4px 0}
+  .or-av{display:flex;margin-left:auto}
+  .or-av img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:3px solid var(--or-frame);margin-left:-12px}
+  .or-go{width:44px;height:44px;border-radius:50%;border:1px solid var(--or-line);background:#fff;color:var(--or-ink);font-size:17px;cursor:pointer;flex:none;display:grid;place-items:center;transition:background .15s}
+  .or-go:hover{background:var(--or-navy);color:#fff}
+  .or-card{position:absolute;right:20px;bottom:20px;width:340px;padding:22px 24px 20px;border-radius:32px;background:rgba(255,255,255,.42);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.6);color:var(--or-ink);font-family:"Lexend",sans-serif}
+  .or-ch{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .or-ch b{font-size:19px;font-weight:500;line-height:1.3}
+  .or-go.w{background:#fff;border:0}
+  .or-loc{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#34465a;margin:6px 0 10px}.or-loc svg{width:14px;height:14px;flex:none}
+  .or-card p{font:300 12.5px/1.55 "Lexend",sans-serif;color:#34465a;margin:0 0 12px}
+  .or-spec{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:#34465a;padding-top:10px;border-top:1px solid rgba(255,255,255,.6)}
+  .or-acts{display:flex;gap:10px;margin-top:14px}
+  .or-acts button,.or-acts a{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.75);display:grid;place-items:center;font-size:15px;color:var(--or-ink);cursor:pointer;text-decoration:none}
+  .or-acts button:hover,.or-acts a:hover{background:var(--or-navy);color:#fff}
+  .or-acts span{font-size:10.5px;color:#34465a;text-align:center;display:block;margin-top:3px}
+  .or-badge{position:absolute;left:57%;bottom:26px;width:96px;height:96px;border-radius:50%;background:var(--or-navy);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(8,40,80,.6)}
+  .or-badge svg{width:56px;height:auto;filter:brightness(0) invert(1)}
+}
+@keyframes orin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+html.th-or .or-big,html.th-or .or-find,html.th-or .or-card,html.th-or .or-badge,html.th-or .or-bar{animation:orin .8s ease both}
+html.th-or .or-find{animation-delay:.15s}html.th-or .or-card{animation-delay:.25s}html.th-or .or-badge{animation-delay:.35s}
+
+/* ---------- các khối bên dưới: thẻ trắng bo lớn, chữ Lexend, xanh đen + cam ---------- */
+html.th-or .jx-app .jx-card,html.th-or .jx-app .jx-tile,html.th-or .jx-app .jx-lc{background:#fff;border:0;border-radius:30px;box-shadow:0 12px 30px -22px rgba(13,59,102,.35)}
+html.th-or .jx-app .jx-pbtn{border-radius:24px}
+html.th-or .jx-app .jx-pbtn.c1{background:var(--or-navy);color:#fff!important}
+html.th-or .jx-app .jx-pbtn.c2{background:#e4e8f6}
+html.th-or .jx-app .jx-pbtn.c3{background:#f4efe9}
+html.th-or .jx-app .jx-pbtn.c4{background:var(--or-or);color:#fff!important}
+html.th-or .jx-app .jx-lv .l1{background:#e9f0f8}html.th-or .jx-app .jx-lv .l2{background:#eef1f8}html.th-or .jx-app .jx-lv .l3{background:#fbf0ea}
+html.th-or .jx-app .cb-road .rn{background:var(--or-navy)!important;color:#fff!important}
+html.th-or .jx-app .cb-road li:last-child .rn{background:var(--or-or)!important}
+html.th-or .jx-app .jx-tag{background:#e6eef8;color:var(--or-navy)}
+html.th-or .jx-app .jx-tag.pink{background:#fdeee6;color:#b8592f}
+html.th-or .jx-app .jx-btn,html.th-or .jx-app .jx-nx,html.th-or .jx-app .jx-nall{border-radius:99px}
+html.th-or .jx-app .jx-hv .th,html.th-or .jx-app .jx-vth{border-radius:24px;overflow:hidden}
+html.th-or .jx-foot{background:transparent}
+
+/* ---------- điện thoại ---------- */
+@media (max-width:900px){
+  html.th-or,html.th-or body{background:var(--or-frame)!important}
+  html.th-or .jx-app{background:var(--or-frame)!important}
+  html.th-or .or-hero{display:block;position:relative;margin:4px -4px 22px;border-radius:30px;overflow:hidden;background:#2c4566 none;padding:84px 18px 18px;min-height:520px;box-shadow:inset 0 220px 160px -60px rgba(12,36,70,.45)}
+  html.th-or .or-bar{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between}
+  html.th-or .or-fields{display:flex;position:absolute;left:12px;right:12px;top:66px;gap:6px;background:none;padding:0}
+  html.th-or .or-fields button{flex:1;border:0;border-radius:18px;background:rgba(255,255,255,.88);padding:8px 6px;text-align:center;font-family:"Lexend",sans-serif}
+  html.th-or .or-fields small{display:none}html.th-or .or-fields b{font-weight:500;font-size:14px;color:var(--or-ink)}html.th-or .or-fields em{display:none}
+  html.th-or .or-hero{padding-top:124px!important}
+  html.th-or .or-pill{height:44px;padding:0 20px;border:0;border-radius:24px;background:rgba(255,255,255,.93);font:500 14px "Lexend",sans-serif;color:var(--or-ink);display:flex;align-items:center;gap:10px}
+  html.th-or .or-pill i{font-style:normal;color:var(--or-or)}
+  html.th-or .or-big{font:400 44px/1 "Lexend",sans-serif;color:rgba(255,255,255,.75);text-align:center;margin:6px 0 12px;letter-spacing:-.02em}
+  html.th-or .or-lead{font:300 13px/1.5 "Lexend",sans-serif;color:#fff;text-align:center;margin:0 10px 150px;text-shadow:0 1px 10px rgba(15,40,80,.3)}
+  html.th-or .or-find{background:var(--or-frame);border-radius:26px;padding:18px 20px;margin-bottom:12px;font-family:"Lexend",sans-serif}
+  html.th-or .or-find>b{font-weight:500;font-size:18px}html.th-or .or-find p{font-size:13px;color:var(--or-mut);margin:6px 0 10px}
+  html.th-or .or-fn{display:flex;align-items:center;gap:8px}html.th-or .or-fn strong{font:500 34px/1 "Lexend",sans-serif}
+  html.th-or .or-fn>span:not(.or-av){font-size:12px;color:var(--or-mut);margin-right:auto}
+  html.th-or .or-av{display:flex}html.th-or .or-av img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--or-frame);margin-left:-10px}
+  html.th-or .or-go{width:40px;height:40px;border-radius:50%;border:1px solid var(--or-line);background:#fff;font-size:16px}
+  html.th-or .or-card{border-radius:26px;padding:18px 20px;background:rgba(255,255,255,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.6);font-family:"Lexend",sans-serif;color:var(--or-ink)}
+  html.th-or .or-ch{display:flex;justify-content:space-between;gap:10px}html.th-or .or-ch b{font-weight:500;font-size:17px}
+  html.th-or .or-loc{display:flex;gap:6px;font-size:12px;margin:4px 0 8px}html.th-or .or-loc svg{width:13px}
+  html.th-or .or-card p{font-size:12.5px;line-height:1.5;margin:0 0 8px}
+  html.th-or .or-spec{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px}
+  html.th-or .or-acts{display:flex;gap:8px;margin-top:10px}html.th-or .or-acts button,html.th-or .or-acts a{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.8);display:grid;place-items:center}
+  html.th-or .or-acts span{display:none}
+  html.th-or .or-badge{position:absolute;right:22px;top:250px;width:70px;height:70px;border-radius:50%;background:var(--or-navy);display:grid;place-items:center}
+  html.th-or .or-badge svg{width:40px;filter:brightness(0) invert(1)}
+  html.th-or .jx-app .jx-side{left:10px;right:10px;bottom:10px;border-radius:30px;border:0;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 12px 30px -12px rgba(13,59,102,.35)}
+  html.th-or .jx-app .jx-side .tab.on{background:var(--or-navy);color:#fff}
+  html.th-or .jx-app .jx-main{padding-bottom:110px}
+}
+
+/* ---------- Flashcard mỗi ngày ---------- */
+.or-fc{font-family:"Lexend",sans-serif}
+.fc-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.fc-h b{font:500 20px "Lexend",sans-serif;color:var(--or-ink)}.fc-h span{font-size:12px;color:var(--or-mut);white-space:nowrap}
+.fc-card{position:relative;display:block;width:100%;height:118px;border:0;padding:0;background:none;cursor:pointer;perspective:900px}
+.fc-face{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,.7,.3,1);padding:8px 16px;text-align:center}
+.fc-f{background:#fff;border:1px solid var(--or-line)}
+.fc-b{background:var(--or-navy);color:#fff;transform:rotateY(180deg)}
+.fc-card.flip .fc-f{transform:rotateY(-180deg)}.fc-card.flip .fc-b{transform:rotateY(0)}
+.fc-w{font-family:"Klee One","Lexend",sans-serif;font-weight:600;color:var(--or-ink);line-height:1.6}
+.fc-w rt{font-size:.42em;color:var(--or-mut);font-weight:400}
+.fc-f small{font-size:12px;color:var(--or-or);letter-spacing:.04em}
+.fc-b b{font-size:19px;font-weight:500;line-height:1.35}.fc-b small{font-size:11.5px;letter-spacing:.08em;color:#c4d8ee}
+.fc-card.in .fc-f{animation:fcin .45s ease}
+@keyframes fcin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fc-bar{display:flex;align-items:center;gap:8px;margin-top:12px}
+.fc-bar>button:not(.or-go){width:36px;height:36px;border-radius:50%;border:1px solid var(--or-line);background:#fff;color:var(--or-ink);font-size:15px;cursor:pointer;display:grid;place-items:center}
+.fc-bar>button:not(.or-go):hover{background:var(--or-navy);color:#fff}
+.fc-tip{font-size:11.5px;color:var(--or-mut);margin-right:auto;margin-left:4px}
+@media (max-width:900px){html.th-or .fc-card{height:110px}html.th-or .fc-h b{font-size:17px}html.th-or .or-fc .or-go{width:36px;height:36px}}
+
+/* ===== v2 (11/12/2026): nền tím loang, ảnh thầy Trọng Anh giữa hero, ảnh thực phẩm chỉ ở thẻ nhỏ; thanh dọc có chữ ===== */
+html.th-or .or-hero{background:#6ea6e8;background-image:
+  radial-gradient(42% 60% at 12% 18%,#5d9ae6 0%,rgba(143,127,227,0) 70%),
+  radial-gradient(40% 55% at 85% 12%,#8cc8f2 0%,rgba(159,179,241,0) 70%),
+  radial-gradient(45% 60% at 70% 85%,#c4e6fa 0%,rgba(242,195,220,0) 70%),
+  radial-gradient(50% 70% at 25% 90%,#7fb4ee 0%,rgba(199,182,245,0) 70%),
+  linear-gradient(135deg,#5f9be6 0%,#7db5ee 45%,#a3cdf2 70%,#cfe9f8 100%)!important}
+html.th-or .or-hero::before{background:radial-gradient(30% 40% at 55% 40%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)!important}
+.or-teacher,.or-cred{display:none}
+html.th-or .or-teacher{display:block;position:absolute;pointer-events:none;user-select:none;filter:drop-shadow(0 24px 40px rgba(10,50,110,.35))}
+html.th-or .or-cred{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0;position:absolute}
+html.th-or .or-cred li{background:rgba(255,255,255,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);border-radius:18px;padding:8px 16px;font-family:"Lexend",sans-serif;color:var(--or-ink)}
+html.th-or .or-cred b{display:block;font-weight:500;font-size:15px}html.th-or .or-cred small{display:block;font-size:11.5px;color:#34465a;margin-top:1px}
+html.th-or .or-thumb{display:block;width:calc(100% + 48px);margin:-22px -24px 14px;height:96px;object-fit:cover;border-radius:32px 32px 0 0}
+@media (min-width:901px){
+  html.th-or .or-big{left:150px;right:auto;text-align:left;top:118px;font-size:clamp(56px,6vw,92px);color:rgba(255,255,255,.9);text-shadow:0 4px 30px rgba(20,70,140,.18)}
+  html.th-or .or-lead{left:150px;top:calc(118px + clamp(56px,6vw,92px)*2 + 22px);width:340px}
+  html.th-or .or-teacher{height:min(560px,calc(100% - 90px));bottom:0;left:52%;transform:translateX(-50%);z-index:1}
+  html.th-or .or-cred{right:30px;top:96px;z-index:2;width:250px}
+  html.th-or .or-card{z-index:3}html.th-or .or-find{z-index:3}
+  html.th-or .or-badge{display:none}
+  /* thanh dọc: icon + chữ */
+  html.th-or .jx-app .jx-side{width:86px;left:72px;padding:12px 6px;gap:2px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+  html.th-or .jx-app .jx-side::-webkit-scrollbar{display:none}
+  html.th-or .jx-app .jx-side .tab{width:74px;height:auto;min-height:0;padding:4px 2px 6px;border-radius:16px;background:none;flex-direction:column;gap:3px;color:#34465a}
+  html.th-or .jx-app .jx-side .tab>svg{width:34px;height:34px;padding:8px;box-sizing:border-box;border-radius:50%;background:#eef3f9;margin:0}
+  html.th-or .jx-app .jx-side .tab .jx-nt{position:static;transform:none;opacity:1;background:none;color:inherit;padding:0;font-size:10.5px;line-height:1.2;white-space:normal;text-align:center;font-weight:500}
+  html.th-or .jx-app .jx-side .tab:hover{background:#f2f6fb}html.th-or .jx-app .jx-side .tab:hover>svg{background:#dde8f4}
+  html.th-or .jx-app .jx-side .tab.on{background:none;color:var(--or-navy)}html.th-or .jx-app .jx-side .tab.on>svg{background:var(--or-navy);color:#fff}
+  html.th-or .jx-app .jx-side .tab.on .jx-nt{font-weight:700}
+  html.th-or .jx-app .jx-grp{width:40px;margin:3px 0}
+  html.th-or .jx-app .jx-sns{display:none}
+  html.th-or .jx-app .jx-out{width:74px;height:auto;border-radius:16px;background:none;font-size:10.5px;color:#34465a;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px 6px}
+  html.th-or .jx-app .jx-out::before{content:"⏻";width:34px;height:34px;border-radius:50%;background:#eef3f9;display:grid;place-items:center;font-size:15px}
+  html.th-or .jx-app .jx-main{padding-left:136px}
+  html.th-or .or-hero{margin-left:-124px}
+  html.th-or .or-bar{padding-left:128px}
+  html.th-or .or-find{left:128px}
+  html.th-or .or-big,html.th-or .or-lead{left:170px}
+}
+@media (max-width:900px){
+  html.th-or .or-hero{padding-bottom:18px}
+  html.th-or .or-lead{margin-bottom:8px}
+  html.th-or .or-teacher{position:relative;display:block;height:330px;margin:0 auto -18px;z-index:1}
+  html.th-or .or-cred{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px;z-index:2}
+  html.th-or .or-cred li{padding:7px 12px}html.th-or .or-cred b{font-size:13.5px}
+  html.th-or .or-find,html.th-or .or-card{position:relative;z-index:2}
+  html.th-or .or-badge{display:none}
+}
+@media (min-width:901px){
+  html.th-or .or-big{font-size:clamp(52px,5.2vw,80px)}
+  html.th-or .or-lead{top:calc(118px + clamp(52px,5.2vw,80px)*2 + 22px)}
+  html.th-or .or-teacher{left:58%}
+  html.th-or .or-cred{gap:6px;top:92px;width:240px}
+  html.th-or .or-cred li{padding:6px 14px;border-radius:16px}
+  html.th-or .or-cred b{font-size:14px}html.th-or .or-cred small{font-size:11px}
+  html.th-or .or-thumb{height:72px}
+}
+@media (max-width:900px){html.th-or .or-hero{box-shadow:none}}
+/* bản dùng thử: thanh hồng thành viên thuốc nằm trong khung */
+@media (min-width:901px){html.th-or .trialbar{margin:0 -18px 12px -124px;border-radius:24px;top:10px;height:46px;padding:0 10px 0 22px;font-family:"Lexend",sans-serif;font-weight:400;box-shadow:0 12px 26px -16px rgba(196,47,102,.6)}}
+@media (max-width:900px){html.th-or .trialbar{border-radius:0 0 18px 18px;font-family:"Lexend",sans-serif;font-weight:400}}
+/* điện thoại (11/12/2026, anh yêu cầu): ảnh thầy gọn lại — nửa trái ảnh, nửa phải giới thiệu, flashcard ngay bên dưới */
+@media (max-width:900px){
+  html.th-or .or-teacher{float:left;width:46%;height:auto;max-height:240px;object-fit:contain;object-position:bottom;margin:4px 0 0 -6px}
+  html.th-or .or-cred{display:flex;flex-direction:column;gap:6px;overflow:hidden;margin:14px 0 12px;padding-left:6px}
+  html.th-or .or-cred li{padding:6px 11px;border-radius:14px}
+  html.th-or .or-cred b{font-size:12.5px;line-height:1.25}html.th-or .or-cred small{font-size:10.5px;line-height:1.25}
+  html.th-or .or-find{clear:both}
+}
+
+/* ===== VSTN (11/12/2026): chép giao diện Orizon của app Chế biến, nền loang XANH DƯƠNG ===== */
+html.th-or .jx-app{display:block}
+html.th-or .jx-app .jx-org,html.th-or .jx-app .jx-side .jx-sns{display:none}
+html.th-or .or-thumb{display:block;max-width:none}
+@media (min-width:901px){
+  html.th-or .jx-app .jx-main{max-width:none}
+  html.th-or .jx-app .wrap{max-width:none;padding:0}
+  html.th-or .jx-app .jx-side .tab{display:flex;align-items:center}
+  html.th-or .jx-app .jx-side .tab>svg{flex:none}
+}
+@media (max-width:900px){html.th-or .jx-app .jx-mtop{background:var(--or-frame);border:0}}

@@ -121,6 +121,9 @@ bản chính `/` → 302 /login; host có "trial" `/`, `/login` → 200 bản d�
 ## Ảnh nền đầu Trang chủ (18/11/2026)
 - `public/pub/skin/skin.css` + `hero.webp` (auth.js chèn `SKIN_TAG`, chỉ bản chính): đầu trang chủ dùng ảnh sảnh toà nhà, phủ xanh đậm bên trái, chữ trắng, "Vệ sinh toà nhà" vàng, nút "Bắt đầu học" hồng; ẩn chồng bìa sách. Anh chỉ duyệt phần đầu trang — các đổi khác (thẻ trắng, thẻ 3 chương có ảnh, ô số liệu) anh chê xấu, đừng làm lại.
 
+## Giao diện Orizon (11/12/2026, anh bảo làm y như app Chế biến nhưng nền loang xanh dương)
+- `public/pub/or/or.css` (chép `src/or.css` của repo gino-cbtp-app, đổi bộ chọn `#home.jx` → `.jx-app`, `.jx-nav` → `#nav .tab`, đổi tông tím → xanh dương, bỏ ảnh Unsplash) + `or.js` (dựng khối `#orHero` đầu `#p-home`: thanh Học / Tài liệu · Đề thi · Video / Thi thử, chữ to, ảnh thầy `teacher.webp`, 4 thẻ thành tích, Flashcard mỗi ngày 20 từ lấy từ `V` theo ngày, thẻ buổi học mới nhất = buổi cuối có video trong `SES`, ảnh nhỏ `/pub/skin/hero.webp`). auth.js chèn `OR_TAG` (chỉ bản chính). Mặc định bật; `?giaodien=cu` = giao diện cũ (localStorage `gk_theme=cu`), `?giaodien=moi` bật lại. Sửa file thì tăng `?v=` trong `OR_TAG`.
+
 ## Thuật ngữ tiếng Việt anh chốt (18/11/2026)
 - ダストクロス = cây lau khăn khô (khăn rời: khăn lau khô) · モップ = cây lau khăn ướt · 幅木 = len chân tường · 自在ぼうき = chổi cước · パッド = miếng chà sàn (白パッド = miếng chà trắng, パッド台 = đế gắn miếng chà) · 文化ちりとり = hót rác cán dài (có hộp đựng và nắp) · 汚水取り = hót nước bẩn. Không dùng "dust cloth", "mop", "pad", "chổi tự tại", "nẹp/ván chân tường", "ki hốt rác".
 - Đã sửa thẳng trong p1/p2 (tài liệu, đề, flashcard), bản dùng thử và slide c2a. Nguồn dựng ở máy làm việc chưa sửa → build lại từ nguồn cũ sẽ mất; khi đó chạy lại script `tr/fix.py` (ở máy làm việc) trên p1+p2.
