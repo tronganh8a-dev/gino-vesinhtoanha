@@ -102,7 +102,8 @@ bản chính `/` → 302 /login; host có "trial" `/`, `/login` → 200 bản d�
 - Thư mục `public/n3/` chép nguyên từ repo anhtrong-jft-app (bản gốc + công cụ dựng ở `src/n3/` bên đó). Dùng chung cho 4 app: JFT, Khách sạn, Vệ sinh toà nhà, Chế biến thực phẩm.
 
 ## 6. Trang giới thiệu (bio) của anh (12/11/2026)
-- File: `public/pub/anhtrong/index.html` (1 file, ảnh + logo nhúng sẵn; nguồn dựng ở máy làm việc). Công khai, không đăng nhập.
+- File: `public/pub/anhtrong/index.html` (1 file, ảnh + logo nhúng sẵn). Công khai, không đăng nhập. 11/12/2026 dựng lại theo giao diện Orizon (khối trời mây `sky.webp`, ảnh thầy mới `teacher.webp`, 4 thẻ thành tích, 6 khoá học thử: VSTN · Khách sạn · Chế biến · Xây dựng · Logistics (khovan.) · JFT — link tên miền mới): `python3 src/build_bio.py` (logo + bìa sách ở `src/bio/`, nhúng teacher/sky).
+- Tên miền riêng dự kiến: **https://info.anhtrongtokuteigino.com** (khai báo `routes` custom_domain trong `bio/wrangler.jsonc` cho worker `anhtrong`).
 - Link: https://tinyurl.com/khoahocmienphi-anhtrong (trỏ đúng `/me`; tên `khoahocmienphi` đã có người dùng), https://tinyurl.com/anhtrongdaygino (trỏ vào `/me&alias=anhtrongdaygino` — auth.js nhận mọi đường dẫn bắt đầu `/me`, `/me/`, `/me&`), `<bản chính>/me` (auth.js trả thẳng file; nay là https://vesinh.anhtrongtokuteigino.com/me) hoặc `/pub/anhtrong/`.
 - Link ngắn: worker riêng `anhtrong` (`bio/wrangler.jsonc`, chỉ file tĩnh) → https://anhtrong.tronganh8a.workers.dev — anh tạo worker trên Cloudflare, nối repo này, Root directory = `bio`.
 

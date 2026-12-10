@@ -4,5 +4,6 @@
   "name": "anhtrong",
   "compatibility_date": "2026-01-01",
   "assets": { "directory": "../public/pub/anhtrong" },
-  "workers_dev": true
+  "workers_dev": true,
+  "routes": [{ "pattern": "info.anhtrongtokuteigino.com", "custom_domain": true }]
 }
