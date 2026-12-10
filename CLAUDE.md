@@ -5,8 +5,9 @@
 
 ## 1. Tổng quan
 - Repo `tronganh8a-dev/gino-vesinhtoanha`, nhánh `main`. Cloudflare Workers Builds tự build khi có commit.
-- Bản chính: worker `gino-vesinhtoanha` → https://gino-vesinhtoanha.tronganh8a.workers.dev (có đăng nhập).
-- Bản dùng thử: **link chuẩn gửi học viên: https://gino-vesinhtoanha.tronganh8a.workers.dev/trial/** (anh dặn 08/12/2026: KHÔNG gửi link `gino-vesinhtoanha-trial.tronganh8a.workers.dev` nữa — worker đó không còn, mở ra "There is nothing here yet").
+- **Tên miền riêng (11/12/2026)**: anh mua `anhtrongtokuteigino.com` trên Cloudflare (dự định: JFT ở tên miền gốc, mỗi ngành 1 tên miền con). App này: **https://vesinh.anhtrongtokuteigino.com** (Custom domain gắn cho worker `gino-vesinhtoanha` trên Cloudflare, không khai báo trong wrangler.jsonc). Link workers.dev cũ vẫn chạy (`workers_dev: true`).
+- Bản chính: worker `gino-vesinhtoanha` → https://vesinh.anhtrongtokuteigino.com (có đăng nhập; link cũ https://gino-vesinhtoanha.tronganh8a.workers.dev).
+- Bản dùng thử: **link chuẩn gửi học viên: https://vesinh.anhtrongtokuteigino.com/trial/** (anh dặn 08/12/2026: KHÔNG gửi link `gino-vesinhtoanha-trial.tronganh8a.workers.dev` — worker đó không còn, mở ra "There is nothing here yet").
 - Nội dung: video 9 buổi, tài liệu song ngữ 3 chương, flashcard, 16 đề CBT (Đề 15–16: 学科 20 + 実技 30), hướng dẫn thi.
 
 ## 2. Cấu trúc
@@ -102,7 +103,7 @@ bản chính `/` → 302 /login; host có "trial" `/`, `/login` → 200 bản d�
 
 ## 6. Trang giới thiệu (bio) của anh (12/11/2026)
 - File: `public/pub/anhtrong/index.html` (1 file, ảnh + logo nhúng sẵn; nguồn dựng ở máy làm việc). Công khai, không đăng nhập.
-- Link: https://tinyurl.com/khoahocmienphi-anhtrong (trỏ đúng `/me`; tên `khoahocmienphi` đã có người dùng), https://tinyurl.com/anhtrongdaygino (trỏ vào `/me&alias=anhtrongdaygino` — auth.js nhận mọi đường dẫn bắt đầu `/me`, `/me/`, `/me&`), `<bản chính>/me` (auth.js trả thẳng file) hoặc `/pub/anhtrong/`.
+- Link: https://tinyurl.com/khoahocmienphi-anhtrong (trỏ đúng `/me`; tên `khoahocmienphi` đã có người dùng), https://tinyurl.com/anhtrongdaygino (trỏ vào `/me&alias=anhtrongdaygino` — auth.js nhận mọi đường dẫn bắt đầu `/me`, `/me/`, `/me&`), `<bản chính>/me` (auth.js trả thẳng file; nay là https://vesinh.anhtrongtokuteigino.com/me) hoặc `/pub/anhtrong/`.
 - Link ngắn: worker riêng `anhtrong` (`bio/wrangler.jsonc`, chỉ file tĩnh) → https://anhtrong.tronganh8a.workers.dev — anh tạo worker trên Cloudflare, nối repo này, Root directory = `bio`.
 
 ## 7. Slide giảng theo buổi (16/11/2026)
