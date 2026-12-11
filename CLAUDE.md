@@ -63,6 +63,10 @@ Nguồn dựng bản chính (file gốc đã giải mã, script build.py / build
 - Khung "📖 Lý thuyết" bên cạnh (máy tính mở sẵn; điện thoại: nút dưới video): chọn Chương 1–3, nạp `chapterURL(ch)` (có bút dạ); chương mặc định theo `SES[].ch` của buổi. ⇔ đổi độ rộng 34/42/52vw, ↗ mở tab riêng. Bản dùng thử: chương bị xoá nội dung hiện 🔒 + nút Facebook.
 - Code: `public/pub/video-room.js` (công khai, KHÔNG chứa ID video — ID lấy từ trang), auth.js chèn `VR_TAG` vào cả bản chính lẫn bản dùng thử, không cần build lại p1/p2. Sửa file thì tăng `?v=` trong `VR_TAG`.
 
+## 3d. Tìm câu hỏi trong bộ đề (11/12/2026, giống app Khách sạn)
+- Ô tìm kiếm trên lưới đề ở tab Đề thi: gõ tiếng Nhật (chữ Hán / かな / カタカナ đều được, khớp cả cách đọc trong furigana) hoặc tiếng Việt (có dấu hay không dấu) → danh sách câu kèm "Đề N · Câu k", xem đáp án + giải thích, nút "Làm câu này" mở đúng câu ở chế độ luyện tập. Tìm trong câu hỏi, lựa chọn, giải thích Nhật/Việt.
+- `public/pub/exam-search.js` (công khai), auth.js chèn `SEARCH_TAG` vào bản chính và bản dùng thử (đề khoá ở bản dùng thử không còn câu hỏi nên không hiện). Sửa file thì tăng `?v=`.
+
 ## 4. Bản dùng thử
 - Không đăng nhập, không có ô mật khẩu. Đủ tính năng như bản chính, chỉ khoá:
   - Video: chỉ mở buổi 1 (`OPEN_VIDEOS`), các buổi khác bị XOÁ ID video.
