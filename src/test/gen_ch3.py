@@ -6,12 +6,12 @@ import json, re, html, os, random
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 S = open(ROOT + '/public/app/p1.html', encoding='utf-8').read() + open(ROOT + '/public/app/p2.html', encoding='utf-8').read()
 EXD = json.JSONDecoder().raw_decode(S[S.index('const EXD = ') + 12:])[0]['exams']
+EXIMG = json.JSONDecoder().raw_decode(S[S.index('const EXIMG = ') + 14:])[0]
 N = 20; MIN = 15
 pool, seen = [], set()
 for k, v in EXD.items():
     for q in v['questions']:
         if 'Ch.3' not in q.get('ref', ''): continue
-        if q.get('figs') or any(o.get('img') not in (None, '') for o in q['opts']): continue
         if not re.fullmatch(r'[A-D]', q.get('ans', '')) or len(q['opts']) < 2: continue
         if not q.get('ejp') and not q.get('evi'): continue
         if q['jp'] in seen: continue
@@ -22,10 +22,13 @@ pick = pool[:N]
 def ruby(s):
     s = html.escape(s or '', quote=False)
     return re.sub(r'([一-鿿々〆ヶ〇]+)\[([^\]]+)\]', r'<ruby>\1<rt>\2</rt></ruby>', s)
+def im(i):
+    return EXIMG[i] if isinstance(i, int) and 0 <= i < len(EXIMG) and EXIMG[i] else None
 Q = []
 for k, q in pick:
-    Q.append({'ref': q.get('ref', ''), 'jp': ruby(q['jp']), 'vn': html.escape(q.get('vn', ''), quote=False),
-              'opts': [{'k': o['k'], 'jp': ruby(o.get('jp', '')), 'vn': html.escape(o.get('vn', ''), quote=False)} for o in q['opts']],
+    figs = [im(f) for f in q.get('figs', []) if im(f)]
+    Q.append({'ref': q.get('ref', ''), 'jp': ruby(q['jp']), 'vn': html.escape(q.get('vn', ''), quote=False), 'figs': figs,
+              'opts': [{'k': o['k'], 'jp': ruby(o.get('jp', '')), 'vn': html.escape(o.get('vn', ''), quote=False), 'img': im(o.get('img'))} for o in q['opts']],
               'ans': q['ans'], 'ex': html.escape(q.get('evi', '') or q.get('ejp', ''), quote=False)})
 data = json.dumps({'min': MIN, 'q': Q}, ensure_ascii=False).replace('</', '<\\/')
 TPL = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tpl_ch3.html'), encoding='utf-8').read()

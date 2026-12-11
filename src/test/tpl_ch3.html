@@ -19,6 +19,10 @@ rt{font-size:.5em;color:#6a879e}
 .opt input{margin-top:5px}
 .opt .k{font-weight:700;color:var(--blue);min-width:18px}
 .opt .t .jp{font-size:17px;margin:0}
+.fig{display:block;max-width:100%;max-height:220px;margin:6px auto 10px;border-radius:8px}
+.imgopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.imgopts .opt{flex-direction:column;align-items:center;text-align:center}
+.oi{display:block;max-width:100%;max-height:150px;margin:0 auto 4px;border-radius:6px}
 .opt.sel{border-color:var(--blue);background:#eef6fb}
 .opt.good{border-color:var(--ok);background:#e9f6ee}.opt.bad{border-color:var(--bad);background:#fbeceb}
 .ex{margin-top:10px;padding:10px 12px;background:#f7fbf8;border-left:4px solid var(--ok);border-radius:8px;font-size:15px}
@@ -48,7 +52,8 @@ function render(){
   list.innerHTML = Q.map((q,i)=>`<div class="card" id="q${i}">
     <div class="no">Câu ${i+1}</div>
     <div class="jp">${q.jp}</div><div class="vn">${q.vn}</div>
-    ${q.opts.map(o=>`<label class="opt" data-k="${o.k}"><input type="radio" name="q${i}" value="${o.k}"><span class="k">${o.k}</span><span class="t">${o.jp?`<div class="jp">${o.jp}</div>`:''}${o.vn?`<div class="vn" style="margin:0">${o.vn}</div>`:''}</span></label>`).join('')}
+    ${q.figs.map(f=>`<img class="fig" src="${f}" alt="">`).join('')}
+    <div class="${q.opts.some(o=>o.img)?'imgopts':''}">${q.opts.map(o=>`<label class="opt" data-k="${o.k}"><input type="radio" name="q${i}" value="${o.k}"><span class="k">${o.k}</span><span class="t">${o.img?`<img class="oi" src="${o.img}" alt="">`:''}${o.jp?`<div class="jp">${o.jp}</div>`:''}${o.vn?`<div class="vn" style="margin:0">${o.vn}</div>`:''}</span></label>`).join('')}</div>
     <div class="ex" style="display:none"></div></div>`).join('');
   list.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',e=>{
     const i=+e.target.name.slice(1); ans[i]=e.target.value;
