@@ -284,6 +284,21 @@ def main():
              'e.preventDefault();if(window.ginoVideoRoom)window.ginoVideoRoom.open(c.dataset.evid,' + meta + ');else if(typeof go==="function")go("video");});</script>')
     i = s.rindex('</body>'); s = s[:i] + EV_JS + s[i:]
 
+    # ---------- 3j. nút "Tài liệu song ngữ · Chương 1" (PDF anh gửi 11/12/2026) — ảnh từng trang ở /pub/tl1/ (công khai) ----------
+    TL_N = len([f for f in os.listdir(os.path.join(ROOT, 'public/pub/tl1')) if re.match(r'p\d+\.webp$', f)])
+    assert TL_N > 0, 'thiếu ảnh trang tài liệu ở public/pub/tl1'
+    TL_CARD = ('<button type="button" class="card evid edoc" data-tdoc="1" aria-label="Đọc tài liệu song ngữ Chương 1">'
+               '<span class="edoc-th"><img src="/pub/tl1/cover.webp" alt="" loading="lazy"></span>'
+               '<span class="evid-bd"><span class="evid-k edoc-k">📖 Tài liệu song ngữ</span><b>Chương 1 · Một ngày làm việc &amp; quy tắc nơi làm việc</b>'
+               '<span class="jpt">第1章 ビルクリーニング 対訳テキスト</span>'
+               f'<span class="evid-p">Nhật – Việt từng câu, có furigana và từ vựng · {TL_N} trang</span><span class="evid-go">Đọc ngay</span></span></button>\n  ')
+    s = rep(s, '<div class="exgrid" id="exgrid"></div>', TL_CARD + '<div class="exgrid" id="exgrid"></div>')
+    m = re.search(r'(<section class="page" id="p-docs">\s*<div class="sec-hd">.*?</div>)', s, re.S)
+    assert m, 'không thấy đầu tab Tài liệu'
+    s = s[:m.end()] + '\n  ' + TL_CARD + s[m.end():]
+    TL_JS = open(os.path.join(ROOT, 'src/trial_tdoc.html'), encoding='utf-8').read().replace('__N__', str(TL_N)).replace('__FB__', FB)
+    i = s.rindex('</body>'); s = s[:i] + TL_JS + s[i:]
+
     # ---------- 4. bỏ đăng nhập/đăng xuất ----------
     s = re.sub(r"function jxLogout\(\) \{[^}]*\}", f"function jxLogout() {{ window.open({FBJ}, '_blank'); }}", s, count=1)
     s = rep(s, 'onclick="jxLogout()">Đăng xuất</button>', 'onclick="jxLogout()">Đăng ký khoá học</button>')

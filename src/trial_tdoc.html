@@ -1,0 +1,30 @@
+<style id="trial-tdoc">
+.edoc{border-top-color:#0d5a8c!important}.edoc-k{background:#0d5a8c}
+.edoc-th{flex:none;width:150px;border-radius:10px;overflow:hidden;box-shadow:0 8px 20px -8px rgba(13,59,102,.45);background:#fff}.edoc-th img{display:block;width:100%;height:auto}
+@media (max-width:640px){.edoc{flex-direction:row!important;align-items:center!important}.edoc-th{width:96px}.edoc .evid-go{align-self:flex-start}}
+#tdocOv{position:fixed;inset:0;z-index:2147483000;background:#1d2833;display:none;flex-direction:column}
+#tdocOv.on{display:flex}
+#tdocOv .td-h{flex:none;display:flex;align-items:center;gap:10px;padding:10px max(14px,env(safe-area-inset-left));background:#0d3b66;color:#fff;font:600 15px/1.2 "Quicksand","Segoe UI",sans-serif}
+#tdocOv .td-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tdocOv .td-n{font-size:13px;opacity:.85;white-space:nowrap}
+#tdocOv .td-b{flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:14px;line-height:1;padding:9px 13px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+#tdocOv .td-b.x{width:38px;height:38px;padding:0;font-size:20px;display:grid;place-items:center}
+#tdocOv .td-s{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 10px 40px}
+#tdocOv .td-s img{display:block;width:100%;max-width:880px;margin:0 auto 12px;background:#fff;border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.35);aspect-ratio:1240/1754;height:auto}
+#tdocOv .td-end{max-width:880px;margin:6px auto 0;text-align:center;color:#dfe8f1;font:600 15px/1.5 "Quicksand",sans-serif}
+#tdocOv .td-end a{display:inline-block;margin-top:10px;background:#c42f66;color:#fff;text-decoration:none;padding:11px 22px;border-radius:12px;font-weight:800}
+@media (max-width:640px){#tdocOv .td-s{padding:8px 0 40px}#tdocOv .td-s img{border-radius:0;margin-bottom:6px}#tdocOv .td-dl{display:none}}
+</style>
+<script id="trial-tdoc-js">(function(){var N=__N__,ov,sc,nn;
+function mk(){ov=document.createElement("div");ov.id="tdocOv";ov.setAttribute("role","dialog");
+ov.innerHTML='<div class="td-h"><span class="td-t">📖 Tài liệu song ngữ · Chương 1</span><span class="td-n" id="tdN">1/'+N+'</span><a class="td-b td-dl" href="/pub/tl1/TaiLieuSongNgu_VSTN_Chuong1.pdf" target="_blank" rel="noopener">Mở PDF</a><button type="button" class="td-b x" aria-label="Đóng">✕</button></div><div class="td-s"></div>';
+sc=ov.querySelector(".td-s");var h="";for(var i=1;i<=N;i++)h+='<img src="/pub/tl1/p'+(i<10?"0":"")+i+'.webp" alt="Trang '+i+'" loading="lazy" draggable="false">';
+h+='<div class="td-end">Hết Chương 1 · Chương 2, 3 có trong khoá học đầy đủ<br><a href="__FB__" target="_blank" rel="noopener">Nhắn tin đăng ký</a></div>';sc.innerHTML=h;
+nn=ov.querySelector("#tdN");ov.querySelector(".x").onclick=close;
+sc.addEventListener("scroll",function(){var im=sc.querySelectorAll("img"),c=1,mid=sc.scrollTop+sc.clientHeight/3;for(var i=0;i<im.length;i++){if(im[i].offsetTop<=mid)c=i+1;}nn.textContent=c+"/"+N;},{passive:true});
+document.body.appendChild(ov);}
+function open(){if(!ov)mk();ov.classList.add("on");document.documentElement.style.overflow="hidden";}
+function close(){if(ov)ov.classList.remove("on");document.documentElement.style.overflow="";}
+document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest("[data-tdoc]");if(!c)return;e.preventDefault();open();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov&&ov.classList.contains("on"))close();});
+window.ginoTDoc=open;})();</script>
