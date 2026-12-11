@@ -86,7 +86,7 @@ const LOGI_TAG = '<script src="/pub/logi.js?v=2" defer></script>\n';   // popup 
 const SKIN_TAG = '<link rel="stylesheet" href="/pub/skin/skin.css?v=1">\n';
 const OR_TAG = '<link rel="stylesheet" href="/pub/or/or.css?v=7">\n<script src="/pub/or/or.js?v=7"></script>\n';   // giao diện Orizon nền loang xanh dương (11/12/2026)   // ảnh nền đầu Trang chủ (18/11/2026)
 const SEARCH_TAG = '<script src="/pub/exam-search.js?v=1" defer></script>\n';   // tìm câu hỏi trong bộ đề (11/12/2026, cả bản dùng thử)
-const DOCS_TAG = '<script src="/app/docs-extra.js?v=6" defer></script>\n';   // thẻ slide giảng ở tab Tài liệu (16/11/2026)   // tab JLPT N3 (12/11/2026) → trang /n3/
+const DOCS_TAG = '<script src="/app/docs-extra.js?v=7" defer></script>\n';   // thẻ slide giảng ở tab Tài liệu (16/11/2026)   // tab JLPT N3 (12/11/2026) → trang /n3/
 // In chìm tên học viên + chặn chuột phải / bôi đen / sao chép / in (public/pub/protect.js). Sửa file thì tăng ?v=
 const PROTECT_V = 1;
 const protectTag = (u, name) => '\n<script>window.__GWM=' + JSON.stringify(u ? { n: name || u, u } : null).replace(/</g, '\\u003c') +
